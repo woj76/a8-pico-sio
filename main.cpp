@@ -9,7 +9,7 @@
  * source files and the README file. This file is licensed under GNU General
  * Public License 3.0 or later.
  *
- * Copyright (C) 2025 Wojciech Mostowski <wojciech.mostowski@gmail.com>
+ * Copyright (C) 2026 Wojciech Mostowski <wojciech.mostowski@gmail.com>
  */
 
 /*
@@ -86,7 +86,7 @@ constexpr std::string_view str_about7{"SIO2BSD"};
 constexpr std::string_view str_about8{"SDrive-MAX"};
 constexpr std::string_view str_about9{"Altirra"};
 constexpr std::string_view str_about10{"EclaireXL"};
-constexpr std::string_view str_about11{"Version 1.00"};
+constexpr std::string_view str_about11{"Version 1.01"};
 
 constexpr std::string_view char_empty{" "};
 constexpr std::string_view char_up{"!"};
@@ -382,8 +382,8 @@ const char * const basic_option_names_short[] = {"  OPT", "  OFF"};
 const char * const basic_option_names_long[] = {"Default (OPTION)", "Disabled"};
 const char * const turbo1_option_names_short[] = {"  SIO", " J2P4", " PROC", "  INT", " J2P1"};
 const char * const turbo1_option_names_long[] = {"SIO Data In", "Joy2 Port Pin 4", "SIO Proceed", "SIO Interrupt", "Joy2 Port Pin 1"};
-const char * const turbo2_option_names_short[] = {" COMM", " J2P2", "  SIO", " NONE"};
-const char * const turbo2_option_names_long[] = {"SIO Command", "Joy2 Port Pin 2", "SIO Data Out", "None / Motor"};
+const char * const turbo2_option_names_short[] = {"  CMD", " *CMD", "  MOT", " *MOT", " J2P2", " DOUT"};
+const char * const turbo2_option_names_long[] = {"SIO Command", "SIO Cmd. Slow", "Motor", "Motor Slow", "Joy2 Port Pin 2", "SIO Data Out"};
 const char * const turbo3_option_names_long[] = {"Normal", "Inverted"};
 const char * const wav_option_names_short[] = {"  FSK", "  PWM"};
 const char * const wav_option_names_long[] = {"Regular FSK", "Turbo PWM"};
@@ -425,7 +425,7 @@ const option_list option_lists[] = {
 		.long_names = turbo1_option_names_long
 	},
 	{
-		.count = 4,
+		.count = 6,
 		.short_names = turbo2_option_names_short,
 		.long_names = turbo2_option_names_long
 	},

@@ -9,7 +9,7 @@
  * source files and the README file. This file is licensed under GNU General
  * Public License 3.0 or later.
  *
- * Copyright (C) 2025 Wojciech Mostowski <wojciech.mostowski@gmail.com>
+ * Copyright (C) 2026 Wojciech Mostowski <wojciech.mostowski@gmail.com>
  */
 
 #pragma once
@@ -17,7 +17,8 @@
 #include <stdint.h>
 #include <hardware/gpio.h>
 
-#define MOTOR_CHECK_INTERVAL_MS 10
+#define MOTOR_CHECK_INTERVAL_SHORT_MS 10
+#define MOTOR_CHECK_INTERVAL_LONG_MS 1750
 
 #define cas_pio pio0
 #define GPIO_FUNC_PIOX GPIO_FUNC_PIO0

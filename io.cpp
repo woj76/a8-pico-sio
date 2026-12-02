@@ -9,7 +9,7 @@
  * source files and the README file. This file is licensed under GNU General
  * Public License 3.0 or later.
  *
- * Copyright (C) 2025 Wojciech Mostowski <wojciech.mostowski@gmail.com>
+ * Copyright (C) 2026 Wojciech Mostowski <wojciech.mostowski@gmail.com>
  */
 
  #include "config.h"
@@ -57,8 +57,8 @@ const uint32_t sio_motor_pin_mask = (1u << sio_rx_pin) | (1u << normal_motor_pin
 const uint32_t sio_motor_value_on = (0u << sio_rx_pin) | (MOTOR_ON_STATE << normal_motor_pin);
 
 const uint opt_to_turbo_data_pin[] = {sio_tx_pin, joy2_p4_pin, proceed_pin, interrupt_pin, joy2_p1_pin};
-const uint32_t opt_to_turbo_motor_pin_mask[] = {comm_motor_pin_mask, kso_motor_pin_mask, sio_motor_pin_mask, normal_motor_pin_mask};
-const uint32_t opt_to_turbo_motor_pin_val[] = {comm_motor_value_on, kso_motor_value_on, sio_motor_value_on, normal_motor_value_on};
+const uint32_t opt_to_turbo_motor_pin_mask[] = {comm_motor_pin_mask, comm_motor_pin_mask, normal_motor_pin_mask, normal_motor_pin_mask, kso_motor_pin_mask, sio_motor_pin_mask};
+const uint32_t opt_to_turbo_motor_pin_val[] = {comm_motor_value_on, comm_motor_value_on, normal_motor_value_on, normal_motor_value_on, kso_motor_value_on, sio_motor_value_on};
 
 const uint hsio_opt_to_baud_ntsc[] = {19040, 38908, 68838, 74575, 81354, 89490, 99433, 111862, 127842};
 const uint hsio_opt_to_baud_pal[] = {18866, 38553, 68210, 73894, 80611, 88672, 98525, 110840, 126675};
@@ -302,5 +302,5 @@ void init_io() {
 	uart_set_format(uart1, 8, 1, UART_PARITY_NONE);
 
 	static struct repeating_timer tmr;
-	add_repeating_timer_ms(MOTOR_CHECK_INTERVAL_MS, repeating_timer_motor, NULL, &tmr);
+	add_repeating_timer_ms(MOTOR_CHECK_INTERVAL_SHORT_MS, repeating_timer_motor, NULL, &tmr);
 }

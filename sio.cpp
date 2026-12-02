@@ -9,7 +9,7 @@
  * source files and the README file. This file is licensed under GNU General
  * Public License 3.0 or later.
  *
- * Copyright (C) 2025 Wojciech Mostowski <wojciech.mostowski@gmail.com>
+ * Copyright (C) 2026 Wojciech Mostowski <wojciech.mostowski@gmail.com>
  */
 
 #include <algorithm>
@@ -859,7 +859,7 @@ ignore_sio_command_frame:
 							while(!pio_sm_is_tx_fifo_empty(cas_pio, dma_block_turbo ? sm_turbo : sm))
 								tight_loop_contents();
 							// This is to account for the possible motor off switching lag
-							sleep_ms(MOTOR_CHECK_INTERVAL_MS);
+							sleep_ms(cas_block_turbo && (current_options[turbo2_option_index] == 1 || current_options[turbo2_option_index] == 3) ? MOTOR_CHECK_INTERVAL_LONG_MS : MOTOR_CHECK_INTERVAL_SHORT_MS);
 						}
 					}
 					blue_blinks = 0;

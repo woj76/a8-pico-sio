@@ -9,7 +9,7 @@
 
 // State of the pin to detect motor on, should be 1, so do not change it.
 // (The 0 option is for an earlier design that incorporated a NOT gate
-// on the carries board, the option is kept in case that ever needs to
+// on the carrier board, the option is kept in case that ever needs to
 // be revived.)
 
 #define MOTOR_ON_STATE 1u
